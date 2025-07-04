@@ -7,13 +7,14 @@ Sheep can still be colored using dye items, but after shearing the color is rese
 Multiple things can be configured in the server config:
 - Enable/disable natural colors (if only the other changes are desired).
 - The initial colors of spawned sheep (and the chances of the colors).
+- Initial color variants tied to a biome tag.
 - The chances for a baby sheep to inherit one of their parents colors.
 - The chances for a baby sheep to inherit a blend of their parents colors. This is by default one of the parents colors, but exceptions can be defined.
 - The chances for a baby sheep to have a random color (and the chances of the colors).
 
 The default settings allow for gameplay where acquiring sheep in all 16 variations turns into a quest of finding sheep in the wild, breeding the correct colors together and a little luck.
 
-The config provides all values that simulate vanilla behaviour. Note that not all colors can be permanently aquired using those values.
+The config provides all values that simulate vanilla behaviour. Note that not all colors can be permanently acquired using those values.
 
 ### Important!
 As always, make back-ups of your worlds when using mods!
