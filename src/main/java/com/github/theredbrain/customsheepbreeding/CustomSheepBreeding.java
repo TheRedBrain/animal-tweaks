@@ -1,6 +1,7 @@
 package com.github.theredbrain.customsheepbreeding;
 
 import com.github.theredbrain.customsheepbreeding.config.ServerConfig;
+import com.github.theredbrain.customsheepbreeding.entity.passive.CustomSheepColors;
 import me.fzzyhmstrs.fzzy_config.api.ConfigApiJava;
 import me.fzzyhmstrs.fzzy_config.api.RegisterType;
 import net.fabricmc.api.ModInitializer;
@@ -17,6 +18,7 @@ public class CustomSheepBreeding implements ModInitializer {
 	public void onInitialize() {
 		LOGGER.info("Sheep breeding was customized");
 		SERVER_CONFIG = ConfigApiJava.registerAndLoadConfig(ServerConfig::new, RegisterType.BOTH);
+		CustomSheepColors.init();
 	}
 
 	public static Identifier identifier(String path) {

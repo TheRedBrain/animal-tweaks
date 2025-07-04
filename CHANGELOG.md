@@ -1,3 +1,8 @@
+# 3.0.0
+
+- update to 1.21.7
+- added configurable sheep color variants (biome tag, colors and weights)
+
 # 2.1.0
 
 - update to 1.21.1
