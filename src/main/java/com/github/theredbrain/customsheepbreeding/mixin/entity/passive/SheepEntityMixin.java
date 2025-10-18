@@ -152,7 +152,7 @@ public abstract class SheepEntityMixin extends AnimalEntity implements DuckSheep
 			}
 		}
 
-		int randomInt = this.getWorld().random.nextInt(total_weight);
+		int randomInt = this.getEntityWorld().random.nextInt(total_weight);
 		int threshold = parent_color_1_weight;
 		if (randomInt < threshold) {
 			return firstColor;
@@ -185,7 +185,7 @@ public abstract class SheepEntityMixin extends AnimalEntity implements DuckSheep
 		Map<ServerConfig.DyeColorPair, DyeColor> color_blending_exceptions = CustomSheepBreeding.SERVER_CONFIG.color_blending_exceptions;
 
 		// enables random blending when two different blending colors are defined for a pair of colors, should have no effect otherwise
-		if (entity.getWorld().random.nextBoolean()) {
+		if (entity.getEntityWorld().random.nextBoolean()) {
 			DyeColor temp = parentColor1;
 			parentColor1 = parentColor2;
 			parentColor2 = temp;
@@ -195,7 +195,7 @@ public abstract class SheepEntityMixin extends AnimalEntity implements DuckSheep
 		if (dyeColor == null) {
 			dyeColor = color_blending_exceptions.get(new ServerConfig.DyeColorPair(parentColor2, parentColor1));
 		}
-		return dyeColor != null ? dyeColor : entity.getWorld().random.nextBoolean() ? parentColor1 : parentColor2;
+		return dyeColor != null ? dyeColor : entity.getEntityWorld().random.nextBoolean() ? parentColor1 : parentColor2;
 	}
 
 	static {
