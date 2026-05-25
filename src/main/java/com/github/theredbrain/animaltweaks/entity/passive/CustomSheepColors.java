@@ -1,7 +1,7 @@
 package com.github.theredbrain.animaltweaks.entity.passive;
 
-import com.github.theredbrain.animaltweaks.AnimalTweaks;
 import com.github.theredbrain.animaltweaks.config.ServerConfig;
+import com.github.theredbrain.animaltweaks.registry.AnimalTweaksConfigs;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -35,7 +35,7 @@ public class CustomSheepColors {
 	}
 
 	public static void init() {
-		ServerConfig serverConfig = AnimalTweaks.SERVER_CONFIG;
+		ServerConfig serverConfig = AnimalTweaksConfigs.SERVER_CONFIG;
 		ServerConfig.SheepColorConfig default_config = serverConfig.initial_color_default.get();
 		DEFAULT = new SpawnConfig(
 				createCombinedSelector(
