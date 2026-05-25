@@ -1,9 +1,9 @@
-package com.github.theredbrain.customsheepbreeding.mixin.entity.passive;
+package com.github.theredbrain.animaltweaks.mixin.entity.passive;
 
-import com.github.theredbrain.customsheepbreeding.CustomSheepBreeding;
-import com.github.theredbrain.customsheepbreeding.config.ServerConfig;
-import com.github.theredbrain.customsheepbreeding.entity.passive.CustomSheepColors;
-import com.github.theredbrain.customsheepbreeding.entity.passive.DuckSheepEntityMixin;
+import com.github.theredbrain.animaltweaks.AnimalTweaks;
+import com.github.theredbrain.animaltweaks.config.ServerConfig;
+import com.github.theredbrain.animaltweaks.entity.passive.CustomSheepColors;
+import com.github.theredbrain.animaltweaks.entity.passive.DuckSheepEntityMixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.Holder;
@@ -54,38 +54,38 @@ public abstract class SheepEntityMixin extends Animal implements DuckSheepEntity
 	}
 
 	@Inject(method = "defineSynchedData", at = @At("TAIL"))
-	protected void customsheepbreeding$defineSynchedData(SynchedEntityData.Builder builder, CallbackInfo ci) {
+	protected void animaltweaks$defineSynchedData(SynchedEntityData.Builder builder, CallbackInfo ci) {
 		builder.define(NATURAL_COLOR, (byte) 0);
 	}
 
 	@Inject(method = "shear", at = @At("TAIL"))
-	public void customsheepbreeding$shear(ServerLevel world, SoundSource shearedSoundCategory, ItemStack shears, CallbackInfo ci) {
-		if (CustomSheepBreeding.SERVER_CONFIG.enable_natural_colors.get()) {
-			this.setColor(this.customsheepbreeding$getNaturalColor());
+	public void animaltweaks$shear(ServerLevel world, SoundSource shearedSoundCategory, ItemStack shears, CallbackInfo ci) {
+		if (AnimalTweaks.SERVER_CONFIG.enable_natural_colors.get()) {
+			this.setColor(this.animaltweaks$getNaturalColor());
 		}
 	}
 
 	@Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
-	public void customsheepbreeding$addAdditionalSaveData(ValueOutput view, CallbackInfo ci) {
-		view.store("natural_color", DyeColor.LEGACY_ID_CODEC, this.customsheepbreeding$getNaturalColor());
+	public void animaltweaks$addAdditionalSaveData(ValueOutput view, CallbackInfo ci) {
+		view.store("natural_color", DyeColor.LEGACY_ID_CODEC, this.animaltweaks$getNaturalColor());
 	}
 
 	@Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
-	public void customsheepbreeding$readAdditionalSaveData(ValueInput view, CallbackInfo ci) {
-		this.customsheepbreeding$setNaturalColor((DyeColor) view.read("natural_color", DyeColor.LEGACY_ID_CODEC).orElse(this.getColor()));
+	public void animaltweaks$readAdditionalSaveData(ValueInput view, CallbackInfo ci) {
+		this.animaltweaks$setNaturalColor((DyeColor) view.read("natural_color", DyeColor.LEGACY_ID_CODEC).orElse(this.getColor()));
 	}
 
 	@Inject(method = "finalizeSpawn", at = @At("RETURN"))
-	public void customsheepbreeding$finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, EntitySpawnReason spawnReason, SpawnGroupData entityData, CallbackInfoReturnable<SpawnGroupData> cir) {
-		this.customsheepbreeding$setNaturalColor(this.getColor());
+	public void animaltweaks$finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, EntitySpawnReason spawnReason, SpawnGroupData entityData, CallbackInfoReturnable<SpawnGroupData> cir) {
+		this.animaltweaks$setNaturalColor(this.getColor());
 	}
 
 	@WrapOperation(
 			method = "getRandomSheepColor",
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/animal/sheep/SheepColorSpawnRules;getSheepColor(Lnet/minecraft/core/Holder;Lnet/minecraft/util/RandomSource;)Lnet/minecraft/world/item/DyeColor;")
 	)
-	private static DyeColor customsheepbreeding$wrap_getRandomSheepColor(Holder<Biome> biome, RandomSource random, Operation<DyeColor> original) {
-		if (CustomSheepBreeding.SERVER_CONFIG.enable_custom_colors.get()) {
+	private static DyeColor animaltweaks$wrap_getRandomSheepColor(Holder<Biome> biome, RandomSource random, Operation<DyeColor> original) {
+		if (AnimalTweaks.SERVER_CONFIG.enable_custom_colors.get()) {
 			return CustomSheepColors.select(biome, random);
 		} else {
 			return original.call(biome, random);
@@ -96,9 +96,9 @@ public abstract class SheepEntityMixin extends Animal implements DuckSheepEntity
 			method = "getBreedOffspring(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/AgeableMob;)Lnet/minecraft/world/entity/animal/sheep/Sheep;",
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/animal/sheep/Sheep;getColor()Lnet/minecraft/world/item/DyeColor;")
 	)
-	private DyeColor customsheepbreeding$wrap_getChildColor(Sheep instance, Operation<DyeColor> original) {
-		if (CustomSheepBreeding.SERVER_CONFIG.enable_custom_colors.get()) {
-			return ((DuckSheepEntityMixin) (Object) instance).customsheepbreeding$getNaturalColor();
+	private DyeColor animaltweaks$wrap_getChildColor(Sheep instance, Operation<DyeColor> original) {
+		if (AnimalTweaks.SERVER_CONFIG.enable_custom_colors.get()) {
+			return ((DuckSheepEntityMixin) (Object) instance).animaltweaks$getNaturalColor();
 		} else {
 			return original.call(instance);
 		}
@@ -108,28 +108,28 @@ public abstract class SheepEntityMixin extends Animal implements DuckSheepEntity
 			method = "getBreedOffspring(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/AgeableMob;)Lnet/minecraft/world/entity/animal/sheep/Sheep;",
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/DyeColor;getMixedColor(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/item/DyeColor;Lnet/minecraft/world/item/DyeColor;)Lnet/minecraft/world/item/DyeColor;")
 	)
-	private DyeColor customsheepbreeding$wrap_getMixedColor(ServerLevel world, DyeColor first, DyeColor second, Operation<DyeColor> original) {
-		if (CustomSheepBreeding.SERVER_CONFIG.enable_custom_colors.get()) {
-			return customsheepbreeding$getOverhauledChildColor(first, second);
+	private DyeColor animaltweaks$wrap_getMixedColor(ServerLevel world, DyeColor first, DyeColor second, Operation<DyeColor> original) {
+		if (AnimalTweaks.SERVER_CONFIG.enable_custom_colors.get()) {
+			return animaltweaks$getOverhauledChildColor(first, second);
 		} else {
 			return original.call(world, first, second);
 		}
 	}
 
 	@Inject(method = "getBreedOffspring(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/AgeableMob;)Lnet/minecraft/world/entity/animal/sheep/Sheep;", at = @At("RETURN"), cancellable = true)
-	public void customsheepbreeding$getBreedOffspring(ServerLevel serverWorld, AgeableMob passiveEntity, CallbackInfoReturnable<Sheep> cir) {
+	public void animaltweaks$getBreedOffspring(ServerLevel serverWorld, AgeableMob passiveEntity, CallbackInfoReturnable<Sheep> cir) {
 		Sheep sheepEntity = cir.getReturnValue();
 		if (sheepEntity != null) {
-			((DuckSheepEntityMixin) sheepEntity).customsheepbreeding$setNaturalColor(sheepEntity.getColor());
+			((DuckSheepEntityMixin) sheepEntity).animaltweaks$setNaturalColor(sheepEntity.getColor());
 		}
 
 		cir.setReturnValue(sheepEntity);
 	}
 
 	@Unique
-	private DyeColor customsheepbreeding$getOverhauledChildColor(DyeColor firstColor, DyeColor secondColor) {
-		ServerConfig config = CustomSheepBreeding.SERVER_CONFIG;
-		DyeColor blendingColor = customsheepbreeding$getBlendingColor(firstColor, secondColor, this);
+	private DyeColor animaltweaks$getOverhauledChildColor(DyeColor firstColor, DyeColor secondColor) {
+		ServerConfig config = AnimalTweaks.SERVER_CONFIG;
+		DyeColor blendingColor = animaltweaks$getBlendingColor(firstColor, secondColor, this);
 
 		int parent_color_1_weight = config.parent_color_1_weight.get();
 		if (parent_color_1_weight < 0) {
@@ -143,7 +143,7 @@ public abstract class SheepEntityMixin extends Animal implements DuckSheepEntity
 		if (blending_color_weight < 1) {
 			blending_color_weight = 1;
 		}
-		Map<DyeColor, Integer> mutation_colors = CustomSheepBreeding.SERVER_CONFIG.mutation_colors;
+		Map<DyeColor, Integer> mutation_colors = AnimalTweaks.SERVER_CONFIG.mutation_colors;
 
 		int total_weight = parent_color_1_weight + parent_color_2_weight + blending_color_weight;
 		for (Map.Entry<DyeColor, Integer> entry : mutation_colors.entrySet()) {
@@ -181,8 +181,8 @@ public abstract class SheepEntityMixin extends Animal implements DuckSheepEntity
 	}
 
 	@Unique
-	private static DyeColor customsheepbreeding$getBlendingColor(DyeColor parentColor1, DyeColor parentColor2, Animal entity) {
-		Map<ServerConfig.DyeColorPair, DyeColor> color_blending_exceptions = CustomSheepBreeding.SERVER_CONFIG.color_blending_exceptions;
+	private static DyeColor animaltweaks$getBlendingColor(DyeColor parentColor1, DyeColor parentColor2, Animal entity) {
+		Map<ServerConfig.DyeColorPair, DyeColor> color_blending_exceptions = AnimalTweaks.SERVER_CONFIG.color_blending_exceptions;
 
 		// enables random blending when two different blending colors are defined for a pair of colors, should have no effect otherwise
 		if (entity.level().getRandom().nextBoolean()) {
@@ -203,12 +203,12 @@ public abstract class SheepEntityMixin extends Animal implements DuckSheepEntity
 	}
 
 	@Override
-	public DyeColor customsheepbreeding$getNaturalColor() {
+	public DyeColor animaltweaks$getNaturalColor() {
 		return DyeColor.byId((Byte) this.entityData.get(NATURAL_COLOR) & 15);
 	}
 
 	@Override
-	public void customsheepbreeding$setNaturalColor(DyeColor color) {
+	public void animaltweaks$setNaturalColor(DyeColor color) {
 		byte b = (Byte) this.entityData.get(NATURAL_COLOR);
 		this.entityData.set(NATURAL_COLOR, (byte) (b & 240 | color.getId() & 15));
 	}

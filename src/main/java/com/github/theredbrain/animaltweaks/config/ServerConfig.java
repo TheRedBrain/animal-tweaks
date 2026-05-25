@@ -1,6 +1,6 @@
-package com.github.theredbrain.customsheepbreeding.config;
+package com.github.theredbrain.animaltweaks.config;
 
-import com.github.theredbrain.customsheepbreeding.CustomSheepBreeding;
+import com.github.theredbrain.animaltweaks.AnimalTweaks;
 import me.fzzyhmstrs.fzzy_config.annotations.Action;
 import me.fzzyhmstrs.fzzy_config.annotations.Comment;
 import me.fzzyhmstrs.fzzy_config.annotations.ConvertFrom;
@@ -17,10 +17,10 @@ import me.fzzyhmstrs.fzzy_config.validation.number.ValidatedInt;
 import net.minecraft.world.item.DyeColor;
 import java.util.HashMap;
 
-@ConvertFrom(fileName = "server.json5", folder = "customsheepbreeding")
+@ConvertFrom(fileName = "server.toml", folder = "customsheepbreeding")
 public class ServerConfig extends Config {
 	public ServerConfig() {
-		super(CustomSheepBreeding.identifier("server"));
+		super(AnimalTweaks.identifier("server"));
 	}
 
 	@Comment("""

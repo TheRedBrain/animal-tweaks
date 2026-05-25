@@ -1,25 +1,25 @@
 {
 	"schemaVersion": 1,
-	"id": "customsheepbreeding",
+	"id": "animaltweaks",
 	"version": "${version}",
-	"name": "Custom Sheep Breeding",
-	"description": "Changes the breeding mechanics of sheep.",
+	"name": "Animal Tweaks (formerly Custom Sheep Breeding)",
+	"description": "Tweaks and adds several mechanics about animals.",
 	"authors": [
 		"TheRedBrain"
 	],
 	"contact": {
-		"sources": "https://https://github.com/TheRedBrain/custom-sheep-breeding"
+		"sources": "https://https://github.com/TheRedBrain/animal-tweaks"
 	},
 
 	"license": "MIT",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.github.theredbrain.customsheepbreeding.CustomSheepBreeding"
+      "com.github.theredbrain.animaltweaks.AnimalTweaks"
 		]
 	},
 	"mixins": [
-		"customsheepbreeding.mixins.json"
+		"animaltweaks.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=${loader_version}",
