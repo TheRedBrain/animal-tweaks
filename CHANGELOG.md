@@ -1,3 +1,13 @@
+# 5.0.0
+
+- renamed the mod to "Animal Tweaks"
+- updated to 26.1.x
+- migrated to Mojang Mappings
+
+## Technical
+
+- replace synced data with a data attachment, following the best practice for custom entity data
+
 # 4.0.0
 
 - update to 1.21.10
