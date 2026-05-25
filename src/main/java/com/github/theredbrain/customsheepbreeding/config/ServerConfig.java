@@ -14,8 +14,7 @@ import me.fzzyhmstrs.fzzy_config.validation.misc.ValidatedBoolean;
 import me.fzzyhmstrs.fzzy_config.validation.misc.ValidatedEnum;
 import me.fzzyhmstrs.fzzy_config.validation.misc.ValidatedString;
 import me.fzzyhmstrs.fzzy_config.validation.number.ValidatedInt;
-import net.minecraft.util.DyeColor;
-
+import net.minecraft.world.item.DyeColor;
 import java.util.HashMap;
 
 @ConvertFrom(fileName = "server.json5", folder = "customsheepbreeding")
