@@ -2,19 +2,19 @@ package com.github.theredbrain.customsheepbreeding.entity.passive;
 
 import com.github.theredbrain.customsheepbreeding.CustomSheepBreeding;
 import com.github.theredbrain.customsheepbreeding.config.ServerConfig;
-import org.apache.commons.lang3.tuple.MutablePair;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.biome.Biome;
+import org.apache.commons.lang3.tuple.MutablePair;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 public class CustomSheepColors {
 	private static List<MutablePair<TagKey<Biome>, SpawnConfig>> VARIANTS_LIST = new ArrayList<>();
@@ -57,7 +57,7 @@ public class CustomSheepColors {
 		for (Map.Entry<String, ? extends ServerConfig.SheepColorConfig> entry : serverConfig.initial_color_variants.get().entrySet()) {
 			ServerConfig.SheepColorConfig config = entry.getValue();
 			VARIANTS_LIST.add(new MutablePair<>(
-					TagKey.create(Registries.BIOME, ResourceLocation.parse(entry.getKey())),
+					TagKey.create(Registries.BIOME, Identifier.parse(entry.getKey())),
 					new SpawnConfig(
 							createCombinedSelector(
 									poolBuilder()
