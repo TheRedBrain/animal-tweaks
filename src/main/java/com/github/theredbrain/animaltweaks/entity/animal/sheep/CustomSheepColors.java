@@ -1,4 +1,4 @@
-package com.github.theredbrain.animaltweaks.entity.passive;
+package com.github.theredbrain.animaltweaks.entity.animal.sheep;
 
 import com.github.theredbrain.animaltweaks.config.ServerConfig;
 import com.github.theredbrain.animaltweaks.registry.AnimalTweaksConfigs;

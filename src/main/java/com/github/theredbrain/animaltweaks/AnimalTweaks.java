@@ -1,6 +1,6 @@
 package com.github.theredbrain.animaltweaks;
 
-import com.github.theredbrain.animaltweaks.entity.passive.CustomSheepColors;
+import com.github.theredbrain.animaltweaks.entity.animal.sheep.CustomSheepColors;
 import com.github.theredbrain.animaltweaks.registry.AnimalTweaksConfigs;
 import com.github.theredbrain.animaltweaks.registry.AnimalTweaksDataAttachments;
 import net.fabricmc.api.ModInitializer;

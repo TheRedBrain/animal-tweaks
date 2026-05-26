@@ -1,4 +1,4 @@
-package com.github.theredbrain.animaltweaks.entity.passive;
+package com.github.theredbrain.animaltweaks.entity.animal.sheep;
 
 import net.minecraft.world.item.DyeColor;
 

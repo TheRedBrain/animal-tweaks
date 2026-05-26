@@ -13,4 +13,12 @@ public class DataAttachmentHelper {
 		livingEntity.setAttached(AnimalTweaksDataAttachments.NATURAL_COLOR, naturalColor);
 	}
 
+	public static boolean isMilked(LivingEntity livingEntity) {
+		return livingEntity.getAttachedOrElse(AnimalTweaksDataAttachments.IS_MILKED, false);
+	}
+
+	public static void setIsMilked(LivingEntity livingEntity, boolean isMilked) {
+		livingEntity.setAttached(AnimalTweaksDataAttachments.IS_MILKED, isMilked);
+	}
+
 }

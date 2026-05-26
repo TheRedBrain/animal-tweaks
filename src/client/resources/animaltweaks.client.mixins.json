@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "com.github.theredbrain.animaltweaks.mixin.client",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "renderer.entity.CowRendererMixin",
+    "renderer.entity.MushroomCowRendererMixin",
+    "renderer.entity.state.CowRenderStateMixin",
+    "renderer.entity.state.MushroomCowRenderStateMixin"
+  ]
+}

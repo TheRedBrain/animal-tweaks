@@ -1,9 +1,9 @@
-package com.github.theredbrain.animaltweaks.mixin.entity.passive;
+package com.github.theredbrain.animaltweaks.mixin.entity.animal.sheep;
 
 import com.github.theredbrain.animaltweaks.entity.DataAttachmentHelper;
-import com.github.theredbrain.animaltweaks.entity.passive.CustomSheepColors;
-import com.github.theredbrain.animaltweaks.entity.passive.DuckSheepEntityMixin;
-import com.github.theredbrain.animaltweaks.entity.passive.SheepHelper;
+import com.github.theredbrain.animaltweaks.entity.animal.sheep.CustomSheepColors;
+import com.github.theredbrain.animaltweaks.entity.animal.sheep.DuckSheepEntityMixin;
+import com.github.theredbrain.animaltweaks.entity.animal.sheep.SheepHelper;
 import com.github.theredbrain.animaltweaks.registry.AnimalTweaksConfigs;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;

@@ -16,10 +16,17 @@
 	"entrypoints": {
 		"main": [
       "com.github.theredbrain.animaltweaks.AnimalTweaks"
+		],
+		"client": [
+			"com.github.theredbrain.animaltweaks.AnimalTweaksClient"
 		]
 	},
 	"mixins": [
-		"animaltweaks.mixins.json"
+		"animaltweaks.mixins.json",
+		{
+			"config": "animaltweaks.client.mixins.json",
+			"environment": "client"
+		}
 	],
 	"depends": {
 		"fabricloader": ">=${loader_version}",
