@@ -23,6 +23,8 @@ public class ServerConfig extends Config {
 		super(AnimalTweaks.identifier("server"));
 	}
 
+	public ValidatedBoolean enable_cow_ai_changes = new ValidatedBoolean(true);
+
 	@Comment("""
 			When set to true, the color of sheep can't be changed permanently with dye items.
 			When a dye item is used, the sheep's color is changed until it is sheared.

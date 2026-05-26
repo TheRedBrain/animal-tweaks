@@ -34,5 +34,7 @@ public abstract class CowRendererMixin extends MobRenderer<Cow, CowRenderState, 
 			Cow entity, CowRenderState state, float partialTicks, CallbackInfo ci
 	) {
 		((DuckAbstractCowRenderStateMixin) state).animaltweaks$setIsMilked(((DuckAbstractCowMixin) entity).animaltweaks$isMilked());
+		((DuckAbstractCowRenderStateMixin) state).animaltweaks$setHeadEatPositionScale(((DuckAbstractCowMixin) entity).animaltweaks$getHeadEatPositionScale(partialTicks));
+		((DuckAbstractCowRenderStateMixin) state).animaltweaks$setHeadEatAngleScale(((DuckAbstractCowMixin) entity).animaltweaks$getHeadEatAngleScale(partialTicks));
 	}
 }

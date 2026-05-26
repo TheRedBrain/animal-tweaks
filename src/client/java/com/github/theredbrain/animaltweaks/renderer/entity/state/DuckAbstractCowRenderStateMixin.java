@@ -6,4 +6,12 @@ public interface DuckAbstractCowRenderStateMixin {
 
 	void animaltweaks$setIsMilked(boolean isMilked);
 
+	float animaltweaks$getHeadEatPositionScale();
+
+	void animaltweaks$setHeadEatPositionScale(float headEatPositionScale);
+
+	float animaltweaks$getHeadEatAngleScale();
+
+	void animaltweaks$setHeadEatAngleScale(float headEatAngleScale);
+
 }

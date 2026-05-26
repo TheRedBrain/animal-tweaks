@@ -13,12 +13,38 @@ public class CowRenderStateMixin implements DuckAbstractCowRenderStateMixin {
 	@Unique
 	private boolean isMilked;
 
+	@Unique
+	private float headEatPositionScale;
+
+	@Unique
+	private float headEatAngleScale;
+
 	public boolean animaltweaks$isMilked() {
 		return this.isMilked;
 	}
 
 	public void animaltweaks$setIsMilked(boolean isMilked) {
 		this.isMilked = isMilked;
+	}
+
+	@Override
+	public float animaltweaks$getHeadEatPositionScale() {
+		return this.headEatPositionScale;
+	}
+
+	@Override
+	public void animaltweaks$setHeadEatPositionScale(float headEatPositionScale) {
+		this.headEatPositionScale = headEatPositionScale;
+	}
+
+	@Override
+	public float animaltweaks$getHeadEatAngleScale() {
+		return this.headEatAngleScale;
+	}
+
+	@Override
+	public void animaltweaks$setHeadEatAngleScale(float headEatAngleScale) {
+		this.headEatAngleScale = headEatAngleScale;
 	}
 
 }

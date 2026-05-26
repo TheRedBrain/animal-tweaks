@@ -8,6 +8,7 @@
     "defaultRequire": 1
   },
   "client": [
+    "model.animal.cow.CowModelMixin",
     "renderer.entity.CowRendererMixin",
     "renderer.entity.MushroomCowRendererMixin",
     "renderer.entity.state.CowRenderStateMixin",
