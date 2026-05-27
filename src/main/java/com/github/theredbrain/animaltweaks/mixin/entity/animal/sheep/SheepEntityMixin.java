@@ -5,6 +5,8 @@ import com.github.theredbrain.animaltweaks.entity.animal.sheep.CustomSheepColors
 import com.github.theredbrain.animaltweaks.entity.animal.sheep.DuckSheepEntityMixin;
 import com.github.theredbrain.animaltweaks.entity.animal.sheep.SheepHelper;
 import com.github.theredbrain.animaltweaks.registry.AnimalTweaksConfigs;
+import com.github.theredbrain.animaltweaks.registry.AnimalTweaksTags;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.Holder;
@@ -16,8 +18,18 @@ import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.ai.goal.BreedGoal;
+import net.minecraft.world.entity.ai.goal.EatBlockGoal;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.FollowParentGoal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.PanicGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.TemptGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.sheep.Sheep;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -41,8 +53,29 @@ public abstract class SheepEntityMixin extends Animal implements DuckSheepEntity
 	@Shadow
 	public abstract void setColor(DyeColor color);
 
+	@Shadow
+	private EatBlockGoal eatBlockGoal;
+
 	protected SheepEntityMixin(EntityType<? extends Animal> entityType, Level world) {
 		super(entityType, world);
+	}
+
+	@WrapMethod(method = "registerGoals")
+	protected void animaltweaks$wrap_registerGoals(Operation<Void> original) {
+		if (AnimalTweaksConfigs.SERVER_CONFIG.enable_sheep_ai_changes.get()) {
+			this.eatBlockGoal = new EatBlockGoal(this);
+			this.goalSelector.addGoal(0, new FloatGoal(this));
+			this.goalSelector.addGoal(1, new PanicGoal(this, 1.25));
+			this.goalSelector.addGoal(2, new BreedGoal(this, 1.0));
+			this.goalSelector.addGoal(3, new TemptGoal(this, 1.1, i -> i.is(AnimalTweaksTags.TEMPTS_SHEEP), false));
+			this.goalSelector.addGoal(4, new FollowParentGoal(this, 1.1));
+			this.goalSelector.addGoal(5, this.eatBlockGoal);
+			this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 1.0));
+			this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 6.0F));
+			this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+		} else {
+			original.call();
+		}
 	}
 
 	@Inject(method = "shear", at = @At("TAIL"))
