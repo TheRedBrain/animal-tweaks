@@ -36,7 +36,7 @@ public class CustomSheepColors {
 
 	public static void init() {
 		ServerConfig serverConfig = AnimalTweaksConfigs.SERVER_CONFIG;
-		ServerConfig.SheepColorConfig default_config = serverConfig.sheepTweaks.initial_color_default.get();
+		ServerConfig.SheepColorConfig default_config = serverConfig.sheep_tweaks.initial_color_default.get();
 		DEFAULT = new SpawnConfig(
 				createCombinedSelector(
 						poolBuilder()
@@ -54,7 +54,7 @@ public class CustomSheepColors {
 		);
 
 		VARIANTS_LIST.clear();
-		for (Map.Entry<String, ? extends ServerConfig.SheepColorConfig> entry : serverConfig.sheepTweaks.initial_color_variants.get().entrySet()) {
+		for (Map.Entry<String, ? extends ServerConfig.SheepColorConfig> entry : serverConfig.sheep_tweaks.initial_color_variants.get().entrySet()) {
 			ServerConfig.SheepColorConfig config = entry.getValue();
 			VARIANTS_LIST.add(new MutablePair<>(
 					TagKey.create(Registries.BIOME, Identifier.parse(entry.getKey())),

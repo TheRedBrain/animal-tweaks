@@ -47,7 +47,7 @@ public abstract class AbstractCowMixin extends Animal implements DuckAbstractCow
 
 	@WrapMethod(method = "registerGoals")
 	protected void animaltweaks$wrap_registerGoals(Operation<Void> original) {
-		if (AnimalTweaksConfigs.SERVER_CONFIG.cowTweaks.enable_cow_ai_changes.get()) {
+		if (AnimalTweaksConfigs.SERVER_CONFIG.cow_tweaks.enable_cow_ai_changes.get()) {
 			this.eatBlockGoal = new EatBlockGoal(this);
 			this.goalSelector.addGoal(0, new FloatGoal(this));
 			this.goalSelector.addGoal(1, new PanicGoal(this, 2.0));

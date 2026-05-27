@@ -25,19 +25,19 @@ public class ServerConfig extends Config {
 		super(AnimalTweaks.identifier("server"));
 	}
 
-	public ChickenTweaks chickenTweaks = new ChickenTweaks();
+	public ChickenTweaks chicken_tweaks = new ChickenTweaks();
 
 	public static class ChickenTweaks extends ConfigSection {
 		public ValidatedBoolean enable_chicken_ai_changes = new ValidatedBoolean(true);
 	}
 
-	public CowTweaks cowTweaks = new CowTweaks();
+	public CowTweaks cow_tweaks = new CowTweaks();
 
 	public static class CowTweaks extends ConfigSection {
 		public ValidatedBoolean enable_cow_ai_changes = new ValidatedBoolean(true);
 	}
 
-	public SheepTweaks sheepTweaks = new SheepTweaks();
+	public SheepTweaks sheep_tweaks = new SheepTweaks();
 
 	public static class SheepTweaks extends ConfigSection {
 		public ValidatedBoolean enable_sheep_ai_changes = new ValidatedBoolean(true);

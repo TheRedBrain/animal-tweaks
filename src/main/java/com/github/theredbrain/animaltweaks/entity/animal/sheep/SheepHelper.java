@@ -14,19 +14,19 @@ public class SheepHelper {
 		ServerConfig config = AnimalTweaksConfigs.SERVER_CONFIG;
 		DyeColor blendingColor = getBlendingColor(firstColor, secondColor, sheep);
 
-		int parent_color_1_weight = config.sheepTweaks.parent_color_1_weight.get();
+		int parent_color_1_weight = config.sheep_tweaks.parent_color_1_weight.get();
 		if (parent_color_1_weight < 0) {
 			parent_color_1_weight = 0;
 		}
-		int parent_color_2_weight = config.sheepTweaks.parent_color_2_weight.get();
+		int parent_color_2_weight = config.sheep_tweaks.parent_color_2_weight.get();
 		if (parent_color_2_weight < 0) {
 			parent_color_2_weight = 0;
 		}
-		int blending_color_weight = config.sheepTweaks.blending_color_weight.get();
+		int blending_color_weight = config.sheep_tweaks.blending_color_weight.get();
 		if (blending_color_weight < 1) {
 			blending_color_weight = 1;
 		}
-		Map<DyeColor, Integer> mutation_colors = AnimalTweaksConfigs.SERVER_CONFIG.sheepTweaks.mutation_colors;
+		Map<DyeColor, Integer> mutation_colors = AnimalTweaksConfigs.SERVER_CONFIG.sheep_tweaks.mutation_colors;
 
 		int total_weight = parent_color_1_weight + parent_color_2_weight + blending_color_weight;
 		for (Map.Entry<DyeColor, Integer> entry : mutation_colors.entrySet()) {
@@ -64,7 +64,7 @@ public class SheepHelper {
 	}
 
 	public static DyeColor getBlendingColor(DyeColor parentColor1, DyeColor parentColor2, Animal entity) {
-		Map<ServerConfig.DyeColorPair, DyeColor> color_blending_exceptions = AnimalTweaksConfigs.SERVER_CONFIG.sheepTweaks.color_blending_exceptions;
+		Map<ServerConfig.DyeColorPair, DyeColor> color_blending_exceptions = AnimalTweaksConfigs.SERVER_CONFIG.sheep_tweaks.color_blending_exceptions;
 
 		// enables random blending when two different blending colors are defined for a pair of colors, should have no effect otherwise
 		if (entity.level().getRandom().nextBoolean()) {
