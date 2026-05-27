@@ -28,7 +28,7 @@ public abstract class ChickenMixin extends Animal {
 
 	@WrapMethod(method = "registerGoals")
 	protected void animaltweaks$wrap_registerGoals(Operation<Void> original) {
-		if (AnimalTweaksConfigs.SERVER_CONFIG.enable_chicken_ai_changes.get()) {
+		if (AnimalTweaksConfigs.SERVER_CONFIG.chickenTweaks.enable_chicken_ai_changes.get()) {
 			this.goalSelector.addGoal(0, new FloatGoal(this));
 			this.goalSelector.addGoal(1, new PanicGoal(this, 1.4));
 			this.goalSelector.addGoal(2, new BreedGoal(this, 1.0));
