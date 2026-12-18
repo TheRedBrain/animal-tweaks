@@ -29,6 +29,7 @@ public class ServerConfig extends Config {
 
 	public static class ChickenTweaks extends ConfigSection {
 		public ValidatedBoolean enable_chicken_ai_changes = new ValidatedBoolean(true);
+		public ValidatedBoolean enable_thrown_egg_changes = new ValidatedBoolean(true);
 	}
 
 	public CowTweaks cow_tweaks = new CowTweaks();

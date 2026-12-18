@@ -10,6 +10,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 public class AnimalTweaksDataAttachments {
 	public static AttachmentType<Byte> NATURAL_COLOR;
 	public static AttachmentType<Boolean> IS_MILKED;
+	public static AttachmentType<Integer> EGG_COUNTER;
 
 	public static void bootstrap() {
 	}
@@ -22,6 +23,10 @@ public class AnimalTweaksDataAttachments {
 		IS_MILKED = AttachmentRegistry.create(AnimalTweaks.identifier("is_milked"), builder -> builder
 				.persistent(Codec.BOOL)
 				.syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all())
+		);
+		EGG_COUNTER = AttachmentRegistry.create(AnimalTweaks.identifier("egg_counter"), builder -> builder
+				.persistent(Codec.INT)
+				.syncWith(ByteBufCodecs.INT, AttachmentSyncPredicate.all())
 		);
 	}
 }

@@ -6,7 +6,8 @@
     "entity.animal.chicken.ChickenMixin",
     "entity.animal.cow.AbstractCowMixin",
     "entity.animal.cow.MushroomCowMixin",
-    "entity.animal.sheep.SheepEntityMixin"
+    "entity.animal.sheep.SheepEntityMixin",
+    "entity.projectile.throwableitemprojectile.ThrownEggMixin"
   ],
   "injectors": {
     "defaultRequire": 1

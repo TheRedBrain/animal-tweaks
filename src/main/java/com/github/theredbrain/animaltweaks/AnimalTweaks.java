@@ -3,6 +3,7 @@ package com.github.theredbrain.animaltweaks;
 import com.github.theredbrain.animaltweaks.entity.animal.sheep.CustomSheepColors;
 import com.github.theredbrain.animaltweaks.registry.AnimalTweaksConfigs;
 import com.github.theredbrain.animaltweaks.registry.AnimalTweaksDataAttachments;
+import com.github.theredbrain.animaltweaks.registry.AnimalTweaksItems;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -19,6 +20,7 @@ public class AnimalTweaks implements ModInitializer {
 
 		AnimalTweaksConfigs.bootstrap();
 		AnimalTweaksDataAttachments.bootstrap();
+		AnimalTweaksItems.bootstrap();
 	}
 
 	public static Identifier identifier(String path) {

@@ -21,4 +21,12 @@ public class DataAttachmentHelper {
 		livingEntity.setAttached(AnimalTweaksDataAttachments.IS_MILKED, isMilked);
 	}
 
+	public static int getEggCounter(LivingEntity livingEntity) {
+		return livingEntity.getAttachedOrElse(AnimalTweaksDataAttachments.EGG_COUNTER, 0);
+	}
+
+	public static void setEggCounter(LivingEntity livingEntity, int eggCounter) {
+		livingEntity.setAttached(AnimalTweaksDataAttachments.EGG_COUNTER, eggCounter);
+	}
+
 }
